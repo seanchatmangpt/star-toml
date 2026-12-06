@@ -29,3 +29,9 @@ named.
 - Crates in this ecosystem use local `path` dependencies on sibling repos; a
   build that fails in isolation (without the siblings checked out alongside) is
   expected and is **not** a security issue.
+- The ggen signing keys under `.ggen/keys/` are per-checkout and never
+  committed or pushed (see
+  [`docs/security/signing-key-rotation-2026-09-24.md`](docs/security/signing-key-rotation-2026-09-24.md));
+  a fresh clone's first `ggen sync` refusing with `[FM-KEY-010/011]` until
+  per-checkout keys are provisioned is expected and is **not** a security
+  issue.

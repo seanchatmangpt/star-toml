@@ -408,6 +408,7 @@
 )]
 
 pub mod autonomic;
+pub mod dir_cap;
 pub mod docs;
 pub mod error;
 pub mod events;
@@ -424,6 +425,11 @@ pub mod reports;
 pub mod schema;
 pub mod validation;
 
+pub use dir_cap::{
+    admit, cwe_bit_index, cwe_for_bit, warranty_eligible, ActiveCwes, CweUnlockMask, DirCap,
+    DirCapDraft, DirCapError, DirLease, DirUnlock, UnlockToken, CWE_BIT_TABLE, RESERVED_CWE_BITS,
+    VALID_CWE_BITS,
+};
 pub use docs::{
     AuthorityBoundary, ConfigDocumentationModel, ConfigDomain, ConfigField, ConfigValidator,
     Counterexample, OverridePolicy, ReceiptBinding,
